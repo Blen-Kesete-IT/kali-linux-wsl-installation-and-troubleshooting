@@ -87,6 +87,21 @@ After restarting, I launched Kali Linux and received the UNIX account creation p
 
 The installed environment was a minimal Kali Linux distribution. The successful shell confirms that Kali was operational through WSL; the distribution's WSL version was not separately captured after installation.
 
+### 8. Verify the Linux network interfaces
+
+After completing the installation, I ran `ifconfig` to inspect the local network interface configuration.
+
+The output showed:
+
+- An active Ethernet interface (`eth0`) with an assigned private IPv4 address and an IPv6 link-local address.
+- A subnet mask of 255.255.240.0 (/20).
+- A loopback interface (`lo`) for local communication.
+- Zero reported RX and TX errors at the time of the observation.
+
+This confirms that the Kali Linux environment has an initialized network interface. It does not by itself establish internet connectivity or reachability of other devices.
+
+![Kali network interface verification with private identifiers redacted](08-network-interface-verification.webp)
+
 ## Findings and Resolution
 
 | Observation | Action | Outcome |
@@ -95,6 +110,7 @@ The installed environment was a minimal Kali Linux distribution. The successful 
 | No Linux distributions registered | Retried Kali Linux initialization | Specific registration error captured |
 | Required feature reported unavailable | Verified Windows features and CPU virtualization | Both prerequisites were enabled |
 | Restart pending | Restarted Windows and reopened Kali | Installation completed and shell became available |
+| Post-installation interface check | Inspected local interface configuration | Active Ethernet and loopback interfaces observed |
 
 ## SOC and IT Operations Relevance
 
